@@ -6,6 +6,21 @@ The platform provides tools for therapists to manage their practice and tools fo
 
 ---
 
+## Live Deployment
+
+| Service | URL |
+|---|---|
+| Frontend (Vercel) | https://unfazed-webapp-major-project.vercel.app |
+| Backend (Render) | https://unfazed-webapp-major-project.onrender.com |
+| API Base URL | https://unfazed-webapp-major-project.onrender.com/api |
+| Backend Health Check | https://unfazed-webapp-major-project.onrender.com/api/health |
+
+**Frontend Hosting:** Vercel  
+**Backend Hosting:** Render  
+**Database:** MongoDB Atlas
+
+---
+
 ## Features
 
 ### Therapist Portal
@@ -58,6 +73,8 @@ The platform provides tools for therapists to manage their practice and tools fo
 | Payments | Razorpay |
 | API Communication | Axios |
 | Development Tools | VS Code, Git, GitHub |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
 
 ---
 
@@ -144,9 +161,8 @@ Configure the required environment variables, including:
 
 - MongoDB connection string.
 - JWT secret.
-- Server port.
 - Frontend URL / allowed CORS origins.
-- Razorpay credentials.
+- Razorpay credentials and webhook secret.
 - Email service credentials.
 
 Start the backend:
@@ -155,7 +171,7 @@ Start the backend:
 npm run dev
 ```
 
-The backend runs on:
+The backend runs locally on:
 
 ```text
 http://localhost:5000
@@ -203,16 +219,28 @@ http://localhost:5173
 
 ---
 
-## Environment Variables
+## Production Environment Configuration
 
-Both applications require environment configuration.
+### Frontend – Vercel
 
-- Backend: `unfazed-backend/.env`
-- Frontend: `unfazed-frontend/.env`
+Configure the following environment variable in Vercel:
 
-Refer to the corresponding `.env.example` files for the variable names.
+```env
+VITE_API_BASE_URL=https://unfazed-webapp-major-project.onrender.com/api
+```
 
-**Important:** Never commit `.env` files, API secrets, database credentials, or payment keys to GitHub.
+### Backend – Render
+
+Configure the following environment variable in Render:
+
+```env
+CLIENT_URL=https://unfazed-webapp-major-project.vercel.app
+NODE_ENV=production
+```
+
+Other backend environment variables, including MongoDB, JWT, Razorpay, and SMTP credentials, must also be configured in Render.
+
+After changing frontend environment variables, redeploy the frontend so the updated configuration is included in the build.
 
 ---
 
